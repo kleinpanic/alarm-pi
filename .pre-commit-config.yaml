@@ -17,6 +17,14 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=2048"]
 
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      # E9 = syntax errors, F = pyflakes (undefined names, unused imports).
+      # Matches the CI lint job; style/formatting is intentionally not enforced.
+      - id: ruff-check
+        args: ["--select", "E9,F"]
+
   # Mirror CI's test job locally so commits and CI catch the same failures.
   - repo: local
     hooks:
