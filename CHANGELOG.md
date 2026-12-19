@@ -5,11 +5,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Dependabot version updates for GitHub Actions, pip, and npm (weekly).
+- CI lint job running `ruff` (syntax errors + pyflakes), mirrored by a local
+  pre-commit hook so commits and CI catch the same issues.
+
 ### Changed
 - Web server startup hardened: runs in a failure-isolated daemon thread (a web
   crash can no longer affect the alarm scheduler), `_start_web` is now
   idempotent, and the `web_enabled` config gate (default `true`) is honored at
   runtime — toggling it on via config hot-reload starts the server live.
+
+### Removed
+- Dropped an unused `time` import in `alarm/audio.py` (flagged by ruff).
 
 ## [1.0.0] — 2026-05-22
 

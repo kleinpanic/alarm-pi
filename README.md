@@ -50,7 +50,7 @@ control it, all sharing the same state.
 - **Flexible scheduling** — per-day-of-week, skip-dates, per-alarm sounds and volume.
 - **Safe config** — atomic, file-locked JSON writes; live hot-reload on change.
 - **Optional PIN** — gate the UI for other LAN hosts; localhost always bypasses.
-- **Tested & scanned** — pytest suite in CI across Python 3.10–3.12, gitleaks secret scanning.
+- **Tested & scanned** — pytest suite in CI across Python 3.10–3.12, ruff lint, and gitleaks secret scanning.
 
 ## Screenshots
 
@@ -192,7 +192,8 @@ python3 -m venv .venv
 pre-commit install                  # local gitleaks + pytest hooks
 ```
 
-CI runs the same `pytest` suite across Python 3.10–3.12 plus a
+CI runs the same `pytest` suite across Python 3.10–3.12, a
+[ruff](https://github.com/astral-sh/ruff) lint (syntax errors + pyflakes), and a
 [gitleaks](https://github.com/gitleaks/gitleaks) secret scan over full history.
 The pre-commit hooks mirror CI, so local commits and CI catch the same issues.
 
